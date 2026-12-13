@@ -4,6 +4,7 @@
   import { onMount } from 'svelte';
   import { OG_IMAGE_HEIGHT, OG_IMAGE_WIDTH, ogImageUrl } from '#lib/og.ts';
   import { initializeOAuth } from '#lib/oauth.ts';
+  import SupportNotice from '#lib/components/SupportNotice.svelte';
   import './styles.css';
   let { children } = $props();
   const defaultOgImage = ogImageUrl();
@@ -28,3 +29,5 @@
 
 <a class="skip-to-content" href="#main-content">Skip to content</a>
 {@render children()}
+
+<SupportNotice />
