@@ -1,4 +1,3 @@
-import { ImageResponse } from "@vercel/og";
 import {
   compactOgDid,
   OG_IMAGE_HEIGHT,
@@ -284,6 +283,9 @@ export async function GET(request: Request): Promise<Response> {
     const url = new URL(request.url);
     const did = parseOgDid(url.searchParams.get("did"));
     const specimen = await generateSpecimen(did);
+    // Lazy: @vercel/og's edge entry fetches its wasm at import time,
+    // which breaks SvelteKit's build-time route analysis in Node.
+    const { ImageResponse } = await import("@vercel/og");
 
     return new ImageResponse(<HashariumCard specimen={specimen} />, {
       width: OG_IMAGE_WIDTH,
